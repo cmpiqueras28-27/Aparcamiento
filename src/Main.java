@@ -7,6 +7,7 @@ public class Main {
         Scanner sc = new Scanner(System.in);
 
         leerEstadoPlazas(sc, parking);
+        mostrarInformePorPlanta(parking);
 
         sc.close();
     }
@@ -30,6 +31,23 @@ public class Main {
 
                 parking[planta][plaza] = estado;
             }
+        }
+    }
+
+    public static void mostrarInformePorPlanta(int[][] parking) {
+        System.out.println("\n=== INFORME POR PLANTA ===");
+        for (int planta = 0; planta < parking.length; planta++) {
+            int libresPlanta = 0;
+            System.out.print("Planta " + (planta + 1) + ": ");
+            for (int plaza = 0; plaza < parking[planta].length; plaza++) {
+                if (parking[planta][plaza] == 0) {
+                    libresPlanta++;
+                    System.out.print("[L] ");
+                } else {
+                    System.out.print("[O] ");
+                }
+            }
+            System.out.println("-> Libres: " + libresPlanta);
         }
     }
 }
