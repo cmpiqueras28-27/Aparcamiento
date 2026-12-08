@@ -80,5 +80,8 @@ public class Main {
         System.out.println("Total plazas libres: " + totalLibres);
         System.out.println("Total plazas ocupadas: " + totalOcupadas);
         System.out.println("Planta con más plazas libres: " + plantasMasLibres + " (" + maxLibres + " libres)");
+
+        System.out.println("Prueba para revertir");
     }
+
 }
