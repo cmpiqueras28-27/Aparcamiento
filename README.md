@@ -11,6 +11,13 @@ Programa en Java que controla la ocupación de un aparcamiento de 3 plantas y 5 
 ## Cómo ejecutarlo
 - **En IntelliJ IDEA:** Ejecuta la clase `Main`.
 - **Desde terminal:**
-  ```bash
-  javac -d out src/Main.java
-  java -cp out Main
+
+```bash
+javac -d out src/Main.java
+java -cp out Main
+
+````
+## Tecnologías
+- Java
+- Git y github
+
