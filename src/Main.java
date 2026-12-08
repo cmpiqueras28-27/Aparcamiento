@@ -8,6 +8,7 @@ public class Main {
 
         leerEstadoPlazas(sc, parking);
         mostrarInformePorPlanta(parking);
+        mostrarResumenGeneral(parking);
 
         sc.close();
     }
@@ -49,5 +50,35 @@ public class Main {
             }
             System.out.println("-> Libres: " + libresPlanta);
         }
+    }
+    public static void mostrarResumenGeneral(int[][] parking) {
+        int totalLibres = 0;
+        int totalOcupadas = 0;
+        int maxLibres = -1;
+        String plantasMasLibres = "";
+
+        for (int planta = 0; planta < parking.length; planta++) {
+            int libresPlanta = 0;
+            for (int plaza = 0; plaza < parking[planta].length; plaza++) {
+                if (parking[planta][plaza] == 0) {
+                    libresPlanta++;
+                    totalLibres++;
+                } else {
+                    totalOcupadas++;
+                }
+            }
+
+            if (libresPlanta > maxLibres) {
+                maxLibres = libresPlanta;
+                plantasMasLibres = "Planta " + (planta + 1);
+            } else if (libresPlanta == maxLibres) {
+                plantasMasLibres += ", Planta " + (planta + 1);
+            }
+        }
+
+        System.out.println("\n=== RESUMEN GENERAL ===");
+        System.out.println("Total plazas libres: " + totalLibres);
+        System.out.println("Total plazas ocupadas: " + totalOcupadas);
+        System.out.println("Planta con más plazas libres: " + plantasMasLibres + " (" + maxLibres + " libres)");
     }
 }
